@@ -7,6 +7,7 @@ on:
       - "management-console/**"
       - ".github/workflows/management-console.yml"
       - "NuGet.config"
+      - "scripts/audit-npm.sh"
   pull_request:
   workflow_dispatch:
 
@@ -32,10 +33,10 @@ jobs:
           cache-dependency-path: management-console/web/package-lock.json
 
       - name: Install without lifecycle scripts
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --no-audit
 
       - name: Audit vulnerabilities
-        run: npm audit --audit-level=low
+        run: bash ../../scripts/audit-npm.sh
 
   web-build:
     name: Web production build
@@ -56,7 +57,7 @@ jobs:
           cache-dependency-path: management-console/web/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit
 
       - name: Build
         run: npm run build
